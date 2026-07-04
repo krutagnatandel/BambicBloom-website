@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BambicBloom – Premium Biodegradable Bamboo Bottles | Eco-Friendly Sustainable Drinkware</title>
+  <meta name="description" content="BambicBloom crafts premium biodegradable bamboo bottles — a sustainable alternative to plastic. Made in India, supporting local artisans. Shop eco-friendly, BPA-free bamboo drinkware." />
+  <meta name="keywords" content="bamboo bottle, eco-friendly, biodegradable, sustainable, BPA free, bamboo drinkware, India, green living" />
+  <meta property="og:title" content="BambicBloom – Premium Bamboo Bottles" />
+  <meta property="og:description" content="Drink Pure. Live Green. Choose BambicBloom." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary':   '#2E7D32',
+            'primary-light': '#81C784',
+            'beige':     '#F5E6C8',
+            'brown':     '#7B5E57',
+            'dark':      '#1E1E1E',
+          },
+          fontFamily: {
+            'heading': ['Poppins', 'sans-serif'],
+            'body':    ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #1E1E1E; background: #fff; overflow-x: hidden; }
+    h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F5E6C8; }
+    ::-webkit-scrollbar-thumb { background: #2E7D32; border-radius: 3px; }
+
+    /* ── Navbar ── */
+    #navbar { transition: all 0.4s ease; }
+    #navbar.scrolled { background: rgba(255,255,255,0.92) !important; backdrop-filter: blur(20px); box-shadow: 0 2px 30px rgba(0,0,0,0.08); }
+    .nav-link { position: relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px; background:#2E7D32; transition:width .3s; }
+    .nav-link:hover::after { width:100%; }
+
+    /* ── Hero ── */
+    .hero-gradient { background: linear-gradient(135deg, #0a2e0c 0%, #1a4a1e 40%, #2E7D32 70%, #3d9142 100%); }
+    .leaf-float { animation: leafFloat 6s ease-in-out infinite; }
+    .leaf-float-2 { animation: leafFloat 8s ease-in-out infinite 2s; }
+    .leaf-float-3 { animation: leafFloat 7s ease-in-out infinite 4s; }
+    @keyframes leafFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      50%       { transform: translateY(-30px) rotate(10deg); opacity: 1; }
+    }
+    .hero-text-glow { text-shadow: 0 0 60px rgba(129,199,132,0.3); }
+
+    /* ── Gradient Sections ── */
+    .section-alt { background: linear-gradient(180deg, #f9fef9 0%, #F5E6C8 100%); }
+    .green-gradient { background: linear-gradient(135deg, #2E7D32 0%, #1b5e20 100%); }
+    .beige-section { background: linear-gradient(180deg, #fffdf7 0%, #f5e6c8 100%); }
+
+    /* ── Cards ── */
+    .feature-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .feature-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 30px 60px rgba(46,125,50,0.15); }
+    .product-card { transition: all 0.4s ease; }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.12); }
+    .product-card:hover .product-img { transform: scale(1.05); }
+    .product-img { transition: transform 0.5s ease; }
+
+    /* ── Glassmorphism ── */
+    .glass { background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.25); }
+    .glass-dark { background: rgba(0,0,0,0.2); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
+
+    /* ── Buttons ── */
+    .btn-primary { background: linear-gradient(135deg, #2E7D32, #43a047); transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .btn-primary::before { content:''; position:absolute; top:50%; left:50%; width:0; height:0; background:rgba(255,255,255,0.2); border-radius:50%; transform:translate(-50%,-50%); transition:width 0.6s, height 0.6s; }
+    .btn-primary:hover::before { width:300px; height:300px; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 15px 35px rgba(46,125,50,0.4); }
+    .btn-outline { border: 2px solid rgba(255,255,255,0.7); transition: all 0.3s ease; }
+    .btn-outline:hover { background: rgba(255,255,255,0.2); transform:translateY(-2px); }
+
+    /* ── Stats Counter ── */
+    .stat-num { font-family: 'Poppins', sans-serif; }
+
+    /* ── Progress bars ── */
+    .progress-fill { transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    /* ── FAQ ── */
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.3s ease; }
+    .faq-answer.open { max-height: 300px; }
+    .faq-icon { transition: transform 0.3s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* ── Gallery ── */
+    .gallery-img { transition: all 0.4s ease; overflow: hidden; border-radius: 16px; }
+    .gallery-img:hover img { transform: scale(1.1); }
+    .gallery-img img { transition: transform 0.5s ease; width:100%; height:100%; object-fit:cover; }
+
+    /* ── Testimonials ── */
+    .testimonial-card { transition: all 0.3s ease; }
+    .testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+
+    /* ── Blog ── */
+    .blog-card { transition: all 0.35s ease; }
+    .blog-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.1); }
+    .blog-card:hover .blog-img { transform: scale(1.05); }
+    .blog-img { transition: transform 0.5s ease; }
+
+    /* ── Comparison Table ── */
+    .compare-best { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); }
+
+    /* ── Mobile Menu ── */
+    #mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.77,0,0.175,1); }
+    #mobile-menu.open { transform: translateX(0); }
+
+    /* ── Animations ── */
+    .fade-up { opacity: 0; transform: translateY(40px); transition: all 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-in { opacity: 0; transition: opacity 0.7s ease; }
+    .fade-in.visible { opacity: 1; }
+
+    /* ── Section heading underline ── */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #2E7D32, #81C784);
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    /* ── Circular chart ── */
+    .ring-chart { transform: rotate(-90deg); }
+    .ring-anim { stroke-dashoffset: 251; animation: fillRing 2s ease forwards; }
+    @keyframes fillRing { to { stroke-dashoffset: 0; } }
+
+    /* Infinite scroll marquee */
+    .marquee-track { animation: marquee 20s linear infinite; display:flex; width: max-content; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* Star rating */
+    .stars { color: #f59e0b; }
+
+    /* Input focus */
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #2E7D32 !important; box-shadow: 0 0 0 3px rgba(46,125,50,0.1); }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-4" role="navigation" aria-label="Main navigation">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-2 group">
+      <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+        <span class="text-white font-bold text-lg font-heading">B</span>
+      </div>
+      <div>
+        <span class="text-white font-heading font-bold text-xl leading-none block" id="logo-text">BambicBloom</span>
+        <span class="text-primary-light text-xs font-body leading-none block" id="logo-sub">Eco. Elegant. Earth.</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden lg:flex items-center gap-7" id="desktop-nav">
+      <a href="#home"          class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">Home</a>
+      <a href="#about"         class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">About</a>
+      <a href="#products"      class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">Products</a>
+      <a href="#why-bamboo"    class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">Why Bamboo?</a>
+      <a href="#sustainability" class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">Sustainability</a>
+      <a href="#impact"        class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">Our Impact</a>
+      <a href="#blog"          class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">Blog</a>
+      <a href="#faq"           class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">FAQ</a>
+      <a href="#contact"       class="nav-link text-white text-sm font-medium font-body hover:text-primary-light transition-colors">Contact</a>
+    </div>
+
+    <!-- CTA + Hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="#products" class="hidden md:inline-flex btn-primary text-white text-sm font-semibold font-heading px-5 py-2.5 rounded-full items-center gap-2 shadow-lg">
+        <span>Shop Now</span>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button id="hamburger" class="lg:hidden text-white p-2" aria-label="Open menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col bg-dark lg:hidden">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+    <span class="text-white font-heading font-bold text-xl">BambicBloom</span>
+    <button id="close-menu" class="text-white" aria-label="Close menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="flex flex-col gap-2 p-6 overflow-y-auto">
+    <a href="#home"          class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">Home</a>
+    <a href="#about"         class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">About Us</a>
+    <a href="#products"      class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">Products</a>
+    <a href="#why-bamboo"    class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">Why Bamboo?</a>
+    <a href="#sustainability" class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">Sustainability</a>
+    <a href="#impact"        class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">Our Impact</a>
+    <a href="#blog"          class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">Blog</a>
+    <a href="#faq"           class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">FAQ</a>
+    <a href="#contact"       class="mobile-link text-white text-lg font-medium font-body py-3 border-b border-white/10 hover:text-primary-light transition-colors">Contact</a>
+    <a href="#products" class="mt-4 btn-primary text-white text-base font-semibold font-heading px-6 py-3 rounded-full text-center">Shop Now →</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="home" class="hero-gradient min-h-screen relative flex items-center overflow-hidden">
+  <!-- Decorative leaves -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="leaf-float absolute top-20 left-10 text-6xl opacity-20">🍃</div>
+    <div class="leaf-float-2 absolute top-40 right-20 text-8xl opacity-15">🌿</div>
+    <div class="leaf-float-3 absolute bottom-32 left-1/4 text-5xl opacity-20">🍃</div>
+    <div class="leaf-float absolute bottom-20 right-1/3 text-7xl opacity-10">🌱</div>
+    <!-- Radial glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-3xl"></div>
+    <!-- Grid pattern -->
+    <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 pt-24 pb-16 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Text -->
+      <div class="z-10">
+        <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+          <span class="w-2 h-2 bg-primary-light rounded-full animate-pulse"></span>
+          <span class="text-primary-light text-sm font-body font-medium">🇮🇳 Made in India · Eco-Certified</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-heading font-black text-white leading-none mb-6 hero-text-glow" id="hero-headline">
+          Drink <span class="text-primary-light">Pure.</span><br>
+          Live <span class="text-beige">Green.</span><br>
+          Choose <span class="text-primary-light">BambicBloom.</span>
+        </h1>
+        <p class="text-white/75 text-lg font-body leading-relaxed mb-10 max-w-lg">
+          Premium biodegradable bamboo bottles crafted for people who care about health, sustainability, and the future of our planet.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#products" id="cta-shop" class="btn-primary text-white font-heading font-bold px-8 py-4 rounded-full text-lg shadow-2xl inline-flex items-center gap-3">
+            🛒 Shop Now
+          </a>
+          <a href="#about" id="cta-story" class="btn-outline text-white font-heading font-semibold px-8 py-4 rounded-full text-lg inline-flex items-center gap-3">
+            Know Our Story →
+          </a>
+        </div>
+        <!-- Quick stats -->
+        <div class="flex gap-8 mt-12 pt-8 border-t border-white/20">
+          <div>
+            <div class="text-3xl font-heading font-black text-primary-light">5K+</div>
+            <div class="text-white/60 text-sm font-body">Bottles Replaced</div>
+          </div>
+          <div>
+            <div class="text-3xl font-heading font-black text-primary-light">1K+</div>
+            <div class="text-white/60 text-sm font-body">Happy Customers</div>
+          </div>
+          <div>
+            <div class="text-3xl font-heading font-black text-primary-light">50+</div>
+            <div class="text-white/60 text-sm font-body">Artisan Families</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="relative z-10 flex justify-center items-center">
+        <div class="relative">
+          <div class="absolute inset-0 bg-primary/30 rounded-3xl blur-2xl scale-110"></div>
+          <img src="images/hero.png" alt="Premium bamboo water bottles in natural setting" class="relative rounded-3xl shadow-2xl w-full max-w-md lg:max-w-lg object-cover" style="min-height:400px;" loading="eager" />
+          <!-- Floating badge -->
+          <div class="absolute -bottom-4 -left-4 glass rounded-2xl px-4 py-3 shadow-xl">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🌱</span>
+              <div>
+                <div class="text-white text-sm font-heading font-bold">100% Eco</div>
+                <div class="text-primary-light text-xs font-body">Biodegradable</div>
+              </div>
+            </div>
+          </div>
+          <!-- Floating badge 2 -->
+          <div class="absolute -top-4 -right-4 glass rounded-2xl px-4 py-3 shadow-xl">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">✅</span>
+              <div>
+                <div class="text-white text-sm font-heading font-bold">BPA Free</div>
+                <div class="text-primary-light text-xs font-body">Chemical Free</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg"><path fill="#ffffff" d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/></svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     MARQUEE TRUST BAR
+════════════════════════════════════════════ -->
+<div class="bg-white py-4 border-b border-gray-100 overflow-hidden">
+  <div class="marquee-track">
+    <div class="flex items-center gap-16 pr-16">
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🌿</span> 100% Natural Bamboo</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>♻️</span> Fully Biodegradable</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🚫</span> BPA Free</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🤝</span> Supporting Local Artisans</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🇮🇳</span> Made in India</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🌍</span> Carbon Conscious</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>✨</span> Premium Quality</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🔒</span> Leak Proof</span>
+    </div>
+    <!-- Duplicate for seamless loop -->
+    <div class="flex items-center gap-16 pr-16">
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🌿</span> 100% Natural Bamboo</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>♻️</span> Fully Biodegradable</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🚫</span> BPA Free</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🤝</span> Supporting Local Artisans</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🇮🇳</span> Made in India</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🌍</span> Carbon Conscious</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>✨</span> Premium Quality</span>
+      <span class="text-gray-400 font-body text-sm flex items-center gap-2"><span>🔒</span> Leak Proof</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     ABOUT US
+════════════════════════════════════════════ -->
+<section id="about" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Images collage -->
+      <div class="relative">
+        <div class="grid grid-cols-2 gap-4">
+          <img src="images/bamboo-forest.png" alt="Bamboo forest" class="rounded-2xl object-cover w-full h-64 shadow-lg fade-in col-span-2" loading="lazy" />
+          <img src="images/artisan-crafting.png" alt="Artisan crafting bamboo bottle" class="rounded-2xl object-cover w-full h-48 shadow-lg fade-in" loading="lazy" />
+          <img src="images/lifestyle-outdoor.png" alt="Eco lifestyle" class="rounded-2xl object-cover w-full h-48 shadow-lg fade-in" loading="lazy" />
+        </div>
+        <!-- Badge -->
+        <div class="absolute -bottom-6 -right-6 bg-primary text-white rounded-2xl p-5 shadow-2xl">
+          <div class="text-3xl font-heading font-black">2024</div>
+          <div class="text-primary-light text-sm font-body">Founded</div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div>
+        <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+          <span class="text-primary text-sm font-body font-semibold">🌱 Our Story</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-heading font-black text-dark mb-6 section-title">
+          Born to End<br>Plastic Waste
+        </h2>
+        <p class="text-gray-600 font-body text-lg leading-relaxed mb-6">
+          BambicBloom was founded with a single, powerful mission: <strong>eliminate single-use plastic bottles</strong> by offering eco-friendly bamboo alternatives that are beautiful, practical, and affordable.
+        </p>
+        <p class="text-gray-500 font-body leading-relaxed mb-8">
+          Every bottle we create supports local artisans, reduces carbon footprints, and proves that sustainable choices can be the most premium ones. We believe the future is green — and it starts with what you drink from.
+        </p>
+
+        <!-- Value pillars -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors group">
+            <span class="text-2xl group-hover:scale-125 transition-transform">♻️</span>
+            <div>
+              <div class="font-heading font-semibold text-dark text-sm">Eco Innovation</div>
+              <div class="text-gray-500 text-xs font-body">Reimagining everyday products</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors group">
+            <span class="text-2xl group-hover:scale-125 transition-transform">🌿</span>
+            <div>
+              <div class="font-heading font-semibold text-dark text-sm">Sustainable Materials</div>
+              <div class="text-gray-500 text-xs font-body">100% natural bamboo</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors group">
+            <span class="text-2xl group-hover:scale-125 transition-transform">🤝</span>
+            <div>
+              <div class="font-heading font-semibold text-dark text-sm">Artisan Support</div>
+              <div class="text-gray-500 text-xs font-body">Empowering 50+ families</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors group">
+            <span class="text-2xl group-hover:scale-125 transition-transform">🏭</span>
+            <div>
+              <div class="font-heading font-semibold text-dark text-sm">Responsible Mfg.</div>
+              <div class="text-gray-500 text-xs font-body">Zero-waste processes</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl hover:bg-green-50 transition-colors sm:col-span-2 group">
+            <span class="text-2xl group-hover:scale-125 transition-transform">🔄</span>
+            <div>
+              <div class="font-heading font-semibold text-dark text-sm">Circular Economy</div>
+              <div class="text-gray-500 text-xs font-body">End-of-life biodegradability built in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     WHY CHOOSE BAMBICBLOOM – FEATURE GRID
+════════════════════════════════════════════ -->
+<section id="features" class="py-24 beige-section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">✨ What Sets Us Apart</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        Why Choose BambicBloom?
+      </h2>
+      <p class="text-gray-500 font-body text-lg mt-6 max-w-2xl mx-auto">
+        Every bottle we craft is a promise — to nature, to you, and to generations yet to come.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+      <!-- Feature cards -->
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">🌿</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">100% Natural Bamboo</div>
+        <div class="text-gray-400 text-xs font-body">Organically sourced</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">🌍</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">Eco-Friendly</div>
+        <div class="text-gray-400 text-xs font-body">Planet-first design</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">♻️</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">Biodegradable</div>
+        <div class="text-gray-400 text-xs font-body">Returns to earth</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">🚫</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">BPA Free</div>
+        <div class="text-gray-400 text-xs font-body">Safe for everyone</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">🪶</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">Lightweight</div>
+        <div class="text-gray-400 text-xs font-body">Easy to carry</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">💪</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">Durable</div>
+        <div class="text-gray-400 text-xs font-body">Built to last years</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">🔒</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">Leak Proof</div>
+        <div class="text-gray-400 text-xs font-body">Secure every sip</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">✨</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">Stylish Design</div>
+        <div class="text-gray-400 text-xs font-body">Nature's elegance</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">🔄</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">Reusable</div>
+        <div class="text-gray-400 text-xs font-body">Use again & again</div>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-6 text-center cursor-default shadow-sm border border-gray-100">
+        <div class="text-4xl mb-4">🧪</div>
+        <div class="font-heading font-bold text-dark text-sm mb-1">Chemical Free</div>
+        <div class="text-gray-400 text-xs font-body">Pure &amp; clean</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     PRODUCTS
+════════════════════════════════════════════ -->
+<section id="products" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">🛒 Our Collection</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        Premium Bamboo Bottles
+      </h2>
+      <p class="text-gray-500 font-body text-lg mt-6 max-w-xl mx-auto">
+        Each piece is handcrafted by skilled artisans using sustainably harvested bamboo.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+      <!-- Product 1 -->
+      <div class="product-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden group">
+        <div class="overflow-hidden bg-beige/50 h-52 flex items-center justify-center">
+          <img src="images/product-classic.png" alt="Classic Bamboo Bottle" class="product-img h-48 object-contain p-4" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="inline-flex bg-primary/10 text-primary text-xs font-body font-semibold px-2 py-1 rounded-full mb-2">750ml</div>
+          <h3 class="font-heading font-bold text-dark text-base mb-1">Classic Bamboo Bottle</h3>
+          <p class="text-gray-400 text-xs font-body mb-3">BPA-free · Leak-proof · Natural finish</p>
+          <div class="flex items-center justify-between">
+            <span class="font-heading font-black text-primary text-xl">₹699</span>
+            <a href="#contact" class="btn-primary text-white text-xs font-heading font-bold px-4 py-2 rounded-full">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden group">
+        <div class="overflow-hidden bg-beige/50 h-52 flex items-center justify-center relative">
+          <div class="absolute top-3 left-3 bg-primary text-white text-xs font-heading font-bold px-2 py-1 rounded-full">Bestseller</div>
+          <img src="images/product-flask.png" alt="Premium Bamboo Flask" class="product-img h-48 object-contain p-4" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="inline-flex bg-primary/10 text-primary text-xs font-body font-semibold px-2 py-1 rounded-full mb-2">500ml</div>
+          <h3 class="font-heading font-bold text-dark text-base mb-1">Premium Bamboo Flask</h3>
+          <p class="text-gray-400 text-xs font-body mb-3">Insulated · Thermal · Slim design</p>
+          <div class="flex items-center justify-between">
+            <span class="font-heading font-black text-primary text-xl">₹999</span>
+            <a href="#contact" class="btn-primary text-white text-xs font-heading font-bold px-4 py-2 rounded-full">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden group">
+        <div class="overflow-hidden bg-beige/50 h-52 flex items-center justify-center">
+          <img src="images/product-travel.png" alt="Travel Bamboo Bottle" class="product-img h-48 object-contain p-4" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="inline-flex bg-primary/10 text-primary text-xs font-body font-semibold px-2 py-1 rounded-full mb-2">600ml</div>
+          <h3 class="font-heading font-bold text-dark text-base mb-1">Travel Bamboo Bottle</h3>
+          <p class="text-gray-400 text-xs font-body mb-3">Clip-on · Compact · Adventure-ready</p>
+          <div class="flex items-center justify-between">
+            <span class="font-heading font-black text-primary text-xl">₹849</span>
+            <a href="#contact" class="btn-primary text-white text-xs font-heading font-bold px-4 py-2 rounded-full">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden group">
+        <div class="overflow-hidden bg-beige/50 h-52 flex items-center justify-center">
+          <img src="images/corporate-gifting.png" alt="Corporate Gift Edition" class="product-img h-48 object-contain p-4" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="inline-flex bg-brown/10 text-brown text-xs font-body font-semibold px-2 py-1 rounded-full mb-2">Gift Set</div>
+          <h3 class="font-heading font-bold text-dark text-base mb-1">Corporate Gift Edition</h3>
+          <p class="text-gray-400 text-xs font-body mb-3">Custom logo · Premium pack · MOQ 50</p>
+          <div class="flex items-center justify-between">
+            <span class="font-heading font-black text-primary text-xl">₹1,299</span>
+            <a href="#contact" class="btn-primary text-white text-xs font-heading font-bold px-4 py-2 rounded-full">Enquire</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden group">
+        <div class="overflow-hidden bg-beige/50 h-52 flex items-center justify-center">
+          <img src="images/product-personalized.png" alt="Personalized Bamboo Bottle" class="product-img h-48 object-contain p-4" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="inline-flex bg-amber-100 text-amber-700 text-xs font-body font-semibold px-2 py-1 rounded-full mb-2">Custom</div>
+          <h3 class="font-heading font-bold text-dark text-base mb-1">Personalized Bottle</h3>
+          <p class="text-gray-400 text-xs font-body mb-3">Name engraved · Unique gift · 750ml</p>
+          <div class="flex items-center justify-between">
+            <span class="font-heading font-black text-primary text-xl">₹1,199</span>
+            <a href="#contact" class="btn-primary text-white text-xs font-heading font-bold px-4 py-2 rounded-full">Customize</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     WHY BAMBOO
+════════════════════════════════════════════ -->
+<section id="why-bamboo" class="py-24 section-alt">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">🎋 The Bamboo Advantage</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        Why Bamboo?
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+      <!-- Benefits list -->
+      <div class="space-y-5">
+        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">🦠</div>
+          <div>
+            <h3 class="font-heading font-bold text-dark mb-1">Naturally Antibacterial</h3>
+            <p class="text-gray-500 font-body text-sm">Bamboo contains "bamboo kun" — a natural antibacterial agent that keeps your bottle hygienic without chemicals.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">🔄</div>
+          <div>
+            <h3 class="font-heading font-bold text-dark mb-1">Renewable Resource</h3>
+            <p class="text-gray-500 font-body text-sm">Bamboo grows up to 91cm per day and doesn't need replanting — the world's most renewable natural material.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">🌍</div>
+          <div>
+            <h3 class="font-heading font-bold text-dark mb-1">Biodegradable</h3>
+            <p class="text-gray-500 font-body text-sm">Unlike plastic that lasts 450+ years, bamboo breaks down naturally within months, returning to the earth harmlessly.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">🪶</div>
+          <div>
+            <h3 class="font-heading font-bold text-dark mb-1">Strong Yet Lightweight</h3>
+            <p class="text-gray-500 font-body text-sm">Bamboo has a higher tensile strength than steel while being 50% lighter — nature's engineering marvel.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 p-5 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">🎨</div>
+          <div>
+            <h3 class="font-heading font-bold text-dark mb-1">Beautiful Natural Texture</h3>
+            <p class="text-gray-500 font-body text-sm">Every bottle is unique — bamboo's natural grain patterns mean no two bottles are ever exactly alike.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div>
+        <h3 class="font-heading font-black text-dark text-2xl mb-6 text-center">Plastic vs Steel vs Bamboo</h3>
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100">
+          <table class="w-full text-sm font-body">
+            <thead>
+              <tr class="bg-gray-50">
+                <th class="py-4 px-4 text-left font-heading font-semibold text-gray-500 text-xs uppercase">Feature</th>
+                <th class="py-4 px-3 text-center font-heading font-semibold text-red-400 text-xs">🧴 Plastic</th>
+                <th class="py-4 px-3 text-center font-heading font-semibold text-gray-500 text-xs">🔩 Steel</th>
+                <th class="py-4 px-3 text-center font-heading font-semibold text-primary text-xs compare-best">🎋 Bamboo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-50">
+                <td class="py-3.5 px-4 font-body text-dark text-sm">Eco-Friendly</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg">⚠️</td>
+                <td class="py-3.5 px-3 text-center text-lg compare-best">✅</td>
+              </tr>
+              <tr class="border-t border-gray-50 bg-gray-50/50">
+                <td class="py-3.5 px-4 font-body text-dark text-sm">Biodegradable</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg compare-best">✅</td>
+              </tr>
+              <tr class="border-t border-gray-50">
+                <td class="py-3.5 px-4 font-body text-dark text-sm">BPA-Free</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg">✅</td>
+                <td class="py-3.5 px-3 text-center text-lg compare-best">✅</td>
+              </tr>
+              <tr class="border-t border-gray-50 bg-gray-50/50">
+                <td class="py-3.5 px-4 font-body text-dark text-sm">Antibacterial</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg">⚠️</td>
+                <td class="py-3.5 px-3 text-center text-lg compare-best">✅</td>
+              </tr>
+              <tr class="border-t border-gray-50">
+                <td class="py-3.5 px-4 font-body text-dark text-sm">Lightweight</td>
+                <td class="py-3.5 px-3 text-center text-lg">✅</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg compare-best">✅</td>
+              </tr>
+              <tr class="border-t border-gray-50 bg-gray-50/50">
+                <td class="py-3.5 px-4 font-body text-dark text-sm">Naturally Renewable</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg">⚠️</td>
+                <td class="py-3.5 px-3 text-center text-lg compare-best">✅</td>
+              </tr>
+              <tr class="border-t border-gray-50">
+                <td class="py-3.5 px-4 font-body text-dark text-sm">Carbon Negative</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg">❌</td>
+                <td class="py-3.5 px-3 text-center text-lg compare-best">✅</td>
+              </tr>
+              <tr class="border-t border-gray-50 bg-gray-50/50">
+                <td class="py-3.5 px-4 font-body text-dark text-sm">Aesthetic Appeal</td>
+                <td class="py-3.5 px-3 text-center text-lg">⚠️</td>
+                <td class="py-3.5 px-3 text-center text-lg">⚠️</td>
+                <td class="py-3.5 px-3 text-center text-lg compare-best">✅</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-center text-gray-400 text-xs font-body mt-4">✅ Excellent &nbsp;·&nbsp; ⚠️ Moderate &nbsp;·&nbsp; ❌ Poor</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SUSTAINABILITY
+════════════════════════════════════════════ -->
+<section id="sustainability" class="py-24 green-gradient overflow-hidden relative">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 50px 50px;"></div>
+  <div class="absolute -top-20 -right-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+  <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-4">
+        <span class="text-primary-light text-sm font-body font-semibold">🌍 Our Commitment</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-white section-title">
+        Sustainability at<br>Every Step
+      </h2>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <div class="glass rounded-3xl p-8 text-center group hover:bg-white/20 transition-all">
+        <div class="text-5xl mb-4">🌱</div>
+        <div class="text-4xl font-heading font-black text-white mb-2">5,000+</div>
+        <div class="text-primary-light font-body font-semibold text-sm mb-1">Plastic Bottles Reduced</div>
+        <div class="text-white/60 text-xs font-body">And counting every day</div>
+      </div>
+      <div class="glass rounded-3xl p-8 text-center group hover:bg-white/20 transition-all">
+        <div class="text-5xl mb-4">🌍</div>
+        <div class="text-4xl font-heading font-black text-white mb-2">2.5t</div>
+        <div class="text-primary-light font-body font-semibold text-sm mb-1">CO₂ Footprint Saved</div>
+        <div class="text-white/60 text-xs font-body">Equivalent to 100 trees</div>
+      </div>
+      <div class="glass rounded-3xl p-8 text-center group hover:bg-white/20 transition-all">
+        <div class="text-5xl mb-4">🎋</div>
+        <div class="text-4xl font-heading font-black text-white mb-2">1,200kg</div>
+        <div class="text-primary-light font-body font-semibold text-sm mb-1">Bamboo Sustainably Used</div>
+        <div class="text-white/60 text-xs font-body">All certified harvesting</div>
+      </div>
+      <div class="glass rounded-3xl p-8 text-center group hover:bg-white/20 transition-all">
+        <div class="text-5xl mb-4">🤝</div>
+        <div class="text-4xl font-heading font-black text-white mb-2">50+</div>
+        <div class="text-primary-light font-body font-semibold text-sm mb-1">Artisan Families Supported</div>
+        <div class="text-white/60 text-xs font-body">Direct fair-trade partnerships</div>
+      </div>
+    </div>
+
+    <!-- Circular progress indicators -->
+    <div class="grid sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
+      <div class="text-center">
+        <div class="relative w-28 h-28 mx-auto mb-4">
+          <svg class="w-28 h-28 ring-chart" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="8"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#81C784" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="251" stroke-dashoffset="25" style="transition: stroke-dashoffset 2s ease;"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-white font-heading font-black text-xl">90%</span>
+          </div>
+        </div>
+        <div class="text-white font-heading font-semibold text-sm">Recycled Packaging</div>
+      </div>
+      <div class="text-center">
+        <div class="relative w-28 h-28 mx-auto mb-4">
+          <svg class="w-28 h-28 ring-chart" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="8"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#81C784" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="251" stroke-dashoffset="0"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-white font-heading font-black text-xl">100%</span>
+          </div>
+        </div>
+        <div class="text-white font-heading font-semibold text-sm">Natural Materials</div>
+      </div>
+      <div class="text-center">
+        <div class="relative w-28 h-28 mx-auto mb-4">
+          <svg class="w-28 h-28 ring-chart" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="8"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#81C784" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="251" stroke-dashoffset="50"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-white font-heading font-black text-xl">80%</span>
+          </div>
+        </div>
+        <div class="text-white font-heading font-semibold text-sm">Zero-Waste Process</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     IMPACT – ANIMATED COUNTERS
+════════════════════════════════════════════ -->
+<section id="impact" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">📊 Our Impact</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        Numbers That Matter
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="text-center p-8 bg-gradient-to-br from-green-50 to-emerald-100 rounded-3xl border border-green-100 hover:scale-105 transition-transform">
+        <div class="text-5xl mb-3">🌿</div>
+        <div class="text-5xl font-heading font-black text-primary mb-2" data-count="1000" id="count1">1000+</div>
+        <div class="font-heading font-semibold text-dark text-base mb-1">Eco-Conscious Customers</div>
+        <div class="text-gray-400 text-xs font-body">Across India</div>
+      </div>
+      <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-cyan-100 rounded-3xl border border-blue-100 hover:scale-105 transition-transform">
+        <div class="text-5xl mb-3">♻️</div>
+        <div class="text-5xl font-heading font-black text-blue-600 mb-2" data-count="5000" id="count2">5000+</div>
+        <div class="font-heading font-semibold text-dark text-base mb-1">Plastic Bottles Replaced</div>
+        <div class="text-gray-400 text-xs font-body">And growing</div>
+      </div>
+      <div class="text-center p-8 bg-gradient-to-br from-amber-50 to-orange-100 rounded-3xl border border-amber-100 hover:scale-105 transition-transform">
+        <div class="text-5xl mb-3">🏢</div>
+        <div class="text-5xl font-heading font-black text-amber-600 mb-2" data-count="100" id="count3">100+</div>
+        <div class="font-heading font-semibold text-dark text-base mb-1">Corporate Orders</div>
+        <div class="text-gray-400 text-xs font-body">Trusted by companies</div>
+      </div>
+      <div class="text-center p-8 bg-gradient-to-br from-rose-50 to-pink-100 rounded-3xl border border-rose-100 hover:scale-105 transition-transform">
+        <div class="text-5xl mb-3">👨‍👩‍👧‍👦</div>
+        <div class="text-5xl font-heading font-black text-rose-600 mb-2" data-count="50" id="count4">50+</div>
+        <div class="font-heading font-semibold text-dark text-base mb-1">Artisan Families Supported</div>
+        <div class="text-gray-400 text-xs font-body">Direct employment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<section id="testimonials" class="py-24 beige-section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">💬 Customer Love</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        What Our Customers Say
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 font-body leading-relaxed mb-6 italic">"I switched from a metal bottle to BambicBloom's Classic and I'm never going back. It feels premium, keeps water fresh, and I love that I'm doing my bit for the planet!"</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center text-white font-heading font-bold text-lg">P</div>
+          <div>
+            <div class="font-heading font-bold text-dark">Priya Sharma</div>
+            <div class="text-gray-400 text-xs font-body">Bangalore · Yoga Instructor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 font-body leading-relaxed mb-6 italic">"Ordered 200 bottles for our company's annual day. The customization was perfect, delivery was on time, and every employee loved the gift. Best corporate gifting decision!"</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-full flex items-center justify-center text-white font-heading font-bold text-lg">R</div>
+          <div>
+            <div class="font-heading font-bold text-dark">Rahul Mehta</div>
+            <div class="text-gray-400 text-xs font-body">Mumbai · HR Manager, TechCorp</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 font-body leading-relaxed mb-6 italic">"As an environmental activist, I'm very picky about what I endorse. BambicBloom is the real deal — genuinely sustainable, beautiful, and made by Indian artisans. Proud to use it!"</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full flex items-center justify-center text-white font-heading font-bold text-lg">A</div>
+          <div>
+            <div class="font-heading font-bold text-dark">Ananya Krishnan</div>
+            <div class="text-gray-400 text-xs font-body">Chennai · Environmental Activist</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 4 -->
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 font-body leading-relaxed mb-6 italic">"My trekking buddy introduced me to the Travel Bamboo Bottle. It's my constant companion now. Super lightweight, doesn't leak, and gets so many compliments on the trail!"</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-rose-400 to-pink-600 rounded-full flex items-center justify-center text-white font-heading font-bold text-lg">V</div>
+          <div>
+            <div class="font-heading font-bold text-dark">Vikram Nair</div>
+            <div class="text-gray-400 text-xs font-body">Pune · Adventure Enthusiast</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 5 -->
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 font-body leading-relaxed mb-6 italic">"Got the personalized bottle for my daughter's birthday. She absolutely loved it! The engraving quality is excellent and the bottle itself is gorgeous. Will definitely order more!"</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-violet-600 rounded-full flex items-center justify-center text-white font-heading font-bold text-lg">S</div>
+          <div>
+            <div class="font-heading font-bold text-dark">Sunita Patel</div>
+            <div class="text-gray-400 text-xs font-body">Ahmedabad · Homemaker</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 6 -->
+      <div class="testimonial-card bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+        <div class="stars text-xl mb-4">★★★★★</div>
+        <p class="text-gray-600 font-body leading-relaxed mb-6 italic">"Our NGO partnered with BambicBloom for our sustainability campaign. The team was professional, the product is exceptional, and it perfectly aligned with our green mission."</p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-teal-400 to-cyan-600 rounded-full flex items-center justify-center text-white font-heading font-bold text-lg">D</div>
+          <div>
+            <div class="font-heading font-bold text-dark">Dr. Deepak Joshi</div>
+            <div class="text-gray-400 text-xs font-body">Delhi · NGO Director</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CORPORATE GIFTING
+════════════════════════════════════════════ -->
+<section id="corporate" class="py-24 bg-dark relative overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="images/corporate-gifting.png" alt="Corporate gifting" class="w-full h-full object-cover opacity-20" loading="lazy" />
+    <div class="absolute inset-0 bg-dark/80"></div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-primary/20 rounded-full px-4 py-2 mb-6">
+          <span class="text-primary-light text-sm font-body font-semibold">🏢 B2B & Bulk Orders</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-heading font-black text-white mb-6">
+          Premium Corporate<br>Gifting Solutions
+        </h2>
+        <p class="text-white/70 font-body text-lg leading-relaxed mb-8">
+          Make your brand unforgettable with custom-engraved bamboo bottles. Perfect for companies, universities, events, NGOs, and government organizations looking to make a green statement.
+        </p>
+        <div class="grid grid-cols-2 gap-4 mb-10">
+          <div class="flex items-center gap-3 text-white/80 font-body">
+            <span class="text-primary-light">✓</span> Companies & Startups
+          </div>
+          <div class="flex items-center gap-3 text-white/80 font-body">
+            <span class="text-primary-light">✓</span> Universities & Colleges
+          </div>
+          <div class="flex items-center gap-3 text-white/80 font-body">
+            <span class="text-primary-light">✓</span> Events & Conferences
+          </div>
+          <div class="flex items-center gap-3 text-white/80 font-body">
+            <span class="text-primary-light">✓</span> NGOs & Government
+          </div>
+          <div class="flex items-center gap-3 text-white/80 font-body">
+            <span class="text-primary-light">✓</span> Custom Logo Engraving
+          </div>
+          <div class="flex items-center gap-3 text-white/80 font-body">
+            <span class="text-primary-light">✓</span> MOQ from 50 units
+          </div>
+        </div>
+        <a href="#contact" class="btn-primary inline-flex items-center gap-3 text-white font-heading font-bold px-8 py-4 rounded-full text-lg shadow-2xl">
+          📦 Request Bulk Order
+        </a>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="glass-dark rounded-2xl p-6 text-center">
+          <div class="text-4xl font-heading font-black text-white">50+</div>
+          <div class="text-primary-light text-sm font-body mt-1">Min. Order Qty</div>
+        </div>
+        <div class="glass-dark rounded-2xl p-6 text-center">
+          <div class="text-4xl font-heading font-black text-white">7-14</div>
+          <div class="text-primary-light text-sm font-body mt-1">Days Delivery</div>
+        </div>
+        <div class="glass-dark rounded-2xl p-6 text-center">
+          <div class="text-4xl font-heading font-black text-white">100%</div>
+          <div class="text-primary-light text-sm font-body mt-1">Custom Branding</div>
+        </div>
+        <div class="glass-dark rounded-2xl p-6 text-center">
+          <div class="text-4xl font-heading font-black text-white">Pan-🇮🇳</div>
+          <div class="text-primary-light text-sm font-body mt-1">India Delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CERTIFICATIONS & TRUST
+════════════════════════════════════════════ -->
+<section id="certifications" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-heading font-black text-dark section-title">Certifications &amp; Trust</h2>
+      <p class="text-gray-400 font-body mt-4">Recognized and supported by leading organizations</p>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-6">
+      <div class="flex flex-col items-center gap-2 p-6 border-2 border-dashed border-primary/30 rounded-2xl w-36 hover:border-primary hover:bg-green-50 transition-all group">
+        <div class="text-4xl group-hover:scale-110 transition-transform">🇮🇳</div>
+        <div class="font-heading font-bold text-dark text-xs text-center">Startup India</div>
+      </div>
+      <div class="flex flex-col items-center gap-2 p-6 border-2 border-dashed border-primary/30 rounded-2xl w-36 hover:border-primary hover:bg-green-50 transition-all group">
+        <div class="text-4xl group-hover:scale-110 transition-transform">🏫</div>
+        <div class="font-heading font-bold text-dark text-xs text-center">SSIP Supported</div>
+      </div>
+      <div class="flex flex-col items-center gap-2 p-6 border-2 border-dashed border-primary/30 rounded-2xl w-36 hover:border-primary hover:bg-green-50 transition-all group">
+        <div class="text-4xl group-hover:scale-110 transition-transform">🎓</div>
+        <div class="font-heading font-bold text-dark text-xs text-center">GTU Ventures</div>
+      </div>
+      <div class="flex flex-col items-center gap-2 p-6 border-2 border-dashed border-primary/30 rounded-2xl w-36 hover:border-primary hover:bg-green-50 transition-all group">
+        <div class="text-4xl group-hover:scale-110 transition-transform">🏭</div>
+        <div class="font-heading font-bold text-dark text-xs text-center">Made in India</div>
+      </div>
+      <div class="flex flex-col items-center gap-2 p-6 border-2 border-dashed border-primary/30 rounded-2xl w-36 hover:border-primary hover:bg-green-50 transition-all group">
+        <div class="text-4xl group-hover:scale-110 transition-transform">🌿</div>
+        <div class="font-heading font-bold text-dark text-xs text-center">Eco Friendly</div>
+      </div>
+      <div class="flex flex-col items-center gap-2 p-6 border-2 border-dashed border-primary/30 rounded-2xl w-36 hover:border-primary hover:bg-green-50 transition-all group">
+        <div class="text-4xl group-hover:scale-110 transition-transform">✅</div>
+        <div class="font-heading font-bold text-dark text-xs text-center">Quality Tested</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     GALLERY
+════════════════════════════════════════════ -->
+<section id="gallery" class="py-24 beige-section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">📸 Our Gallery</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        Bamboo in Every Frame
+      </h2>
+    </div>
+
+    <!-- Masonry-style gallery -->
+    <div class="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+      <div class="gallery-img break-inside-avoid"><img src="images/hero.png" alt="Bamboo bottles lifestyle" /></div>
+      <div class="gallery-img break-inside-avoid"><img src="images/bamboo-forest.png" alt="Bamboo forest" /></div>
+      <div class="gallery-img break-inside-avoid"><img src="images/product-classic.png" alt="Classic bottle" /></div>
+      <div class="gallery-img break-inside-avoid"><img src="images/artisan-crafting.png" alt="Artisan crafting" /></div>
+      <div class="gallery-img break-inside-avoid"><img src="images/lifestyle-outdoor.png" alt="Outdoor lifestyle" /></div>
+      <div class="gallery-img break-inside-avoid"><img src="images/product-flask.png" alt="Premium flask" /></div>
+      <div class="gallery-img break-inside-avoid"><img src="images/corporate-gifting.png" alt="Corporate gifting" /></div>
+      <div class="gallery-img break-inside-avoid"><img src="images/product-travel.png" alt="Travel bottle" /></div>
+      <div class="gallery-img break-inside-avoid"><img src="images/product-personalized.png" alt="Personalized bottle" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     BLOG
+════════════════════════════════════════════ -->
+<section id="blog" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">📖 Our Blog</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        Green Reads
+      </h2>
+      <p class="text-gray-500 font-body text-lg mt-6">Insights on sustainability, eco-living, and bamboo.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      <!-- Blog 1 -->
+      <div class="blog-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="h-48 overflow-hidden bg-beige/50">
+          <img src="images/bamboo-forest.png" alt="Why Bamboo is the Future" class="blog-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="bg-primary/10 text-primary text-xs font-body font-semibold px-3 py-1 rounded-full">Sustainability</span>
+          </div>
+          <h3 class="font-heading font-bold text-dark text-lg mb-2">Why Bamboo is the Future of Sustainable Living</h3>
+          <p class="text-gray-400 font-body text-sm leading-relaxed mb-4">Discover why bamboo is being hailed as the material of the 21st century and how it's changing industries globally...</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-400 text-xs font-body">Jun 20, 2025 · 5 min read</span>
+            <a href="#" class="text-primary font-body font-semibold text-sm hover:underline">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog 2 -->
+      <div class="blog-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="h-48 overflow-hidden bg-blue-50">
+          <img src="images/hero.png" alt="Plastic Pollution Facts" class="blog-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="bg-blue-100 text-blue-600 text-xs font-body font-semibold px-3 py-1 rounded-full">Environment</span>
+          </div>
+          <h3 class="font-heading font-bold text-dark text-lg mb-2">10 Plastic Pollution Facts That Will Shock You</h3>
+          <p class="text-gray-400 font-body text-sm leading-relaxed mb-4">The world produces 380 million tons of plastic annually. Here are the most alarming facts you need to know right now...</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-400 text-xs font-body">Jun 15, 2025 · 4 min read</span>
+            <a href="#" class="text-primary font-body font-semibold text-sm hover:underline">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog 3 -->
+      <div class="blog-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="h-48 overflow-hidden bg-amber-50">
+          <img src="images/lifestyle-outdoor.png" alt="Sustainable Living Tips" class="blog-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="bg-amber-100 text-amber-600 text-xs font-body font-semibold px-3 py-1 rounded-full">Lifestyle</span>
+          </div>
+          <h3 class="font-heading font-bold text-dark text-lg mb-2">15 Easy Sustainable Living Tips for 2025</h3>
+          <p class="text-gray-400 font-body text-sm leading-relaxed mb-4">Going green doesn't have to be hard. Start with these simple, effective swaps to reduce your environmental footprint today...</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-400 text-xs font-body">Jun 10, 2025 · 6 min read</span>
+            <a href="#" class="text-primary font-body font-semibold text-sm hover:underline">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog 4 -->
+      <div class="blog-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="h-48 overflow-hidden bg-green-50">
+          <img src="images/corporate-gifting.png" alt="Eco-Friendly Corporate Gifts" class="blog-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="bg-green-100 text-green-600 text-xs font-body font-semibold px-3 py-1 rounded-full">Corporate</span>
+          </div>
+          <h3 class="font-heading font-bold text-dark text-lg mb-2">Why Eco-Friendly Corporate Gifts Are Trending in 2025</h3>
+          <p class="text-gray-400 font-body text-sm leading-relaxed mb-4">Companies across India are ditching plastic and choosing sustainable gifts. Here's why bamboo is the clear winner...</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-400 text-xs font-body">Jun 5, 2025 · 3 min read</span>
+            <a href="#" class="text-primary font-body font-semibold text-sm hover:underline">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog 5 -->
+      <div class="blog-card bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="h-48 overflow-hidden bg-rose-50">
+          <img src="images/artisan-crafting.png" alt="Benefits of Bamboo Products" class="blog-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-6">
+          <div class="flex gap-2 mb-3">
+            <span class="bg-rose-100 text-rose-600 text-xs font-body font-semibold px-3 py-1 rounded-full">Products</span>
+          </div>
+          <h3 class="font-heading font-bold text-dark text-lg mb-2">The Science Behind Bamboo Products' Benefits</h3>
+          <p class="text-gray-400 font-body text-sm leading-relaxed mb-4">From antibacterial properties to carbon sequestration — the science of why bamboo is genuinely the world's best material...</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-400 text-xs font-body">Jun 1, 2025 · 7 min read</span>
+            <a href="#" class="text-primary font-body font-semibold text-sm hover:underline">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter CTA card -->
+      <div class="bg-primary rounded-3xl p-8 flex flex-col items-center justify-center text-center">
+        <div class="text-5xl mb-4">📬</div>
+        <h3 class="font-heading font-bold text-white text-xl mb-3">Stay Green, Stay Updated</h3>
+        <p class="text-primary-light font-body text-sm mb-6">Get eco-tips, product updates, and exclusive offers in your inbox.</p>
+        <div class="w-full space-y-3">
+          <input type="email" id="newsletter-email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl font-body text-sm border-2 border-transparent focus:border-primary-light bg-white/10 text-white placeholder-white/50" />
+          <button onclick="subscribeNewsletter()" class="w-full bg-white text-primary font-heading font-bold py-3 rounded-xl text-sm hover:bg-primary-light transition-colors">Subscribe Now →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════ -->
+<section id="faq" class="py-24 beige-section">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">❓ FAQ</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div class="space-y-4" id="faq-container">
+      <!-- FAQ items -->
+      <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(this)">
+          <span class="font-heading font-semibold text-dark">Is bamboo waterproof? Can I use it for liquids?</span>
+          <span class="faq-icon text-primary text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 font-body text-sm leading-relaxed pb-6">Yes! BambicBloom bottles are specially treated with food-grade, non-toxic sealants that make them completely waterproof and safe for all liquids. The bamboo itself has natural water-resistant properties that are enhanced during our manufacturing process.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(this)">
+          <span class="font-heading font-semibold text-dark">How long does a BambicBloom bottle last?</span>
+          <span class="faq-icon text-primary text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 font-body text-sm leading-relaxed pb-6">With proper care, our bamboo bottles last 3-5 years — longer than most reusable plastic bottles. Bamboo is naturally durable and our quality testing ensures every bottle meets premium standards before it reaches you.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(this)">
+          <span class="font-heading font-semibold text-dark">How do I clean my BambicBloom bottle?</span>
+          <span class="faq-icon text-primary text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 font-body text-sm leading-relaxed pb-6">Hand wash with mild soap and warm water. Avoid soaking or putting in the dishwasher. After washing, let it air dry completely. Once a week, you can rinse with a diluted vinegar solution to keep it fresh. Do not microwave.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(this)">
+          <span class="font-heading font-semibold text-dark">Is it truly biodegradable?</span>
+          <span class="faq-icon text-primary text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 font-body text-sm leading-relaxed pb-6">Yes, 100%. Once your bottle reaches end of life, the bamboo body will biodegrade naturally within months in a composting environment. We use only natural, compostable sealants. The only parts that require separate disposal are the metal cap components.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(this)">
+          <span class="font-heading font-semibold text-dark">Is it safe for hot and cold beverages?</span>
+          <span class="faq-icon text-primary text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 font-body text-sm leading-relaxed pb-6">Our bottles are designed for cold beverages and room-temperature water. For hot beverages, we recommend our Premium Flask with the thermal lining. Always avoid boiling water directly in any bamboo container.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(this)">
+          <span class="font-heading font-semibold text-dark">Do you offer bulk and corporate orders?</span>
+          <span class="faq-icon text-primary text-2xl font-light ml-4">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 font-body text-sm leading-relaxed pb-6">Absolutely! We specialize in bulk and corporate orders with a minimum of 50 units. We offer custom logo engraving, premium packaging, and pan-India delivery. Contact us via our bulk order form or email us at corporate@bambicbloom.com for a custom quote.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════ -->
+<section id="contact" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-4">
+        <span class="text-primary text-sm font-body font-semibold">📬 Get In Touch</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-black text-dark section-title">
+        Contact Us
+      </h2>
+      <p class="text-gray-500 font-body text-lg mt-6">We'd love to hear from you. Drop us a message!</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12">
+      <!-- Contact Form -->
+      <div class="bg-gray-50 rounded-3xl p-8">
+        <h3 class="font-heading font-bold text-dark text-2xl mb-6">Send a Message</h3>
+        <form id="contact-form" class="space-y-5" onsubmit="handleContact(event)">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-body font-medium text-gray-600 mb-2" for="contact-name">Full Name *</label>
+              <input type="text" id="contact-name" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 font-body text-sm bg-white transition-all" />
+            </div>
+            <div>
+              <label class="block text-sm font-body font-medium text-gray-600 mb-2" for="contact-phone">Phone</label>
+              <input type="tel" id="contact-phone" placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 font-body text-sm bg-white transition-all" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-body font-medium text-gray-600 mb-2" for="contact-email">Email *</label>
+            <input type="email" id="contact-email" required placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 font-body text-sm bg-white transition-all" />
+          </div>
+          <div>
+            <label class="block text-sm font-body font-medium text-gray-600 mb-2" for="contact-subject">Subject</label>
+            <select id="contact-subject" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 font-body text-sm bg-white transition-all">
+              <option>General Enquiry</option>
+              <option>Bulk / Corporate Order</option>
+              <option>Product Information</option>
+              <option>Partnership</option>
+              <option>Media / Press</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-body font-medium text-gray-600 mb-2" for="contact-message">Message *</label>
+            <textarea id="contact-message" required rows="5" placeholder="Tell us how we can help..." class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 font-body text-sm bg-white transition-all resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full text-white font-heading font-bold py-4 rounded-xl text-base shadow-lg">
+            Send Message 🚀
+          </button>
+          <div id="contact-success" class="hidden bg-green-50 border border-green-200 rounded-xl p-4 text-green-700 font-body text-sm text-center">
+            ✅ Thank you! We'll get back to you within 24 hours.
+          </div>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="space-y-6">
+        <div class="flex items-start gap-4 p-6 bg-gray-50 rounded-2xl hover:bg-green-50 transition-colors group">
+          <div class="w-12 h-12 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">📍</div>
+          <div>
+            <h4 class="font-heading font-bold text-dark mb-1">Office Address</h4>
+            <p class="text-gray-500 font-body text-sm leading-relaxed">BambicBloom Innovations Pvt. Ltd.<br>GTU Technology Innovation Hub,<br>Ahmedabad, Gujarat – 382424, India</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-6 bg-gray-50 rounded-2xl hover:bg-green-50 transition-colors group">
+          <div class="w-12 h-12 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">📞</div>
+          <div>
+            <h4 class="font-heading font-bold text-dark mb-1">Phone</h4>
+            <a href="tel:+919876543210" class="text-primary font-body font-semibold hover:underline">+91 98765 43210</a><br>
+            <span class="text-gray-400 text-xs font-body">Mon–Sat, 9am–6pm IST</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-6 bg-gray-50 rounded-2xl hover:bg-green-50 transition-colors group">
+          <div class="w-12 h-12 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl">📧</div>
+          <div>
+            <h4 class="font-heading font-bold text-dark mb-1">Email</h4>
+            <a href="mailto:hello@bambicbloom.com" class="text-primary font-body font-semibold hover:underline">hello@bambicbloom.com</a><br>
+            <a href="mailto:corporate@bambicbloom.com" class="text-gray-400 text-xs font-body hover:underline">corporate@bambicbloom.com</a>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="p-6 bg-gray-50 rounded-2xl">
+          <h4 class="font-heading font-bold text-dark mb-4">Follow Us</h4>
+          <div class="flex gap-3">
+            <a href="#" aria-label="Instagram" class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-white text-sm hover:scale-110 transition-transform shadow-md">📸</a>
+            <a href="#" aria-label="Facebook" class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white text-sm hover:scale-110 transition-transform shadow-md">f</a>
+            <a href="#" aria-label="Twitter/X" class="w-10 h-10 bg-dark rounded-xl flex items-center justify-center text-white text-sm font-bold hover:scale-110 transition-transform shadow-md">𝕏</a>
+            <a href="#" aria-label="LinkedIn" class="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center text-white text-sm hover:scale-110 transition-transform shadow-md font-bold">in</a>
+            <a href="#" aria-label="YouTube" class="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center text-white text-sm hover:scale-110 transition-transform shadow-md">▶</a>
+            <a href="#" aria-label="WhatsApp" class="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center text-white text-sm hover:scale-110 transition-transform shadow-md">💬</a>
+          </div>
+        </div>
+
+        <!-- Map embed placeholder -->
+        <div class="rounded-2xl overflow-hidden h-48 bg-gradient-to-br from-green-100 to-emerald-200 flex items-center justify-center border border-green-200">
+          <div class="text-center">
+            <div class="text-5xl mb-2">🗺️</div>
+            <div class="font-heading font-semibold text-primary">GTU Innovation Hub</div>
+            <div class="text-gray-500 text-sm font-body">Ahmedabad, Gujarat, India</div>
+            <a href="https://maps.google.com/?q=GTU+Ahmedabad" target="_blank" rel="noopener" class="mt-2 inline-block text-primary text-sm font-body hover:underline">View on Google Maps →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="bg-dark text-white">
+  <!-- Main footer -->
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10">
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-4 lg:col-span-2">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+            <span class="text-white font-bold text-lg font-heading">B</span>
+          </div>
+          <div>
+            <span class="text-white font-heading font-bold text-xl block">BambicBloom</span>
+            <span class="text-primary-light text-xs font-body">Eco. Elegant. Earth.</span>
+          </div>
+        </div>
+        <p class="text-white/60 font-body text-sm leading-relaxed mb-6 max-w-xs">
+          Premium biodegradable bamboo bottles crafted in India. Drink pure, live green, and make every sip count for the planet.
+        </p>
+        <!-- Newsletter -->
+        <div>
+          <p class="text-white font-body font-semibold text-sm mb-3">Subscribe to our newsletter</p>
+          <div class="flex gap-2">
+            <input type="email" id="footer-email" placeholder="Enter email" class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 font-body text-sm text-white placeholder-white/40 focus:outline-none focus:border-primary-light" />
+            <button onclick="subscribeNewsletter2()" class="bg-primary hover:bg-primary/80 text-white px-4 py-2.5 rounded-xl font-body text-sm font-semibold transition-colors">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wide">Quick Links</h4>
+        <ul class="space-y-3">
+          <li><a href="#home" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Home</a></li>
+          <li><a href="#about" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">About Us</a></li>
+          <li><a href="#products" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Products</a></li>
+          <li><a href="#why-bamboo" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Why Bamboo?</a></li>
+          <li><a href="#sustainability" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Sustainability</a></li>
+          <li><a href="#impact" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Our Impact</a></li>
+          <li><a href="#blog" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Blog</a></li>
+          <li><a href="#contact" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Products -->
+      <div>
+        <h4 class="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wide">Products</h4>
+        <ul class="space-y-3">
+          <li><a href="#products" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Classic Bamboo Bottle</a></li>
+          <li><a href="#products" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Premium Bamboo Flask</a></li>
+          <li><a href="#products" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Travel Bamboo Bottle</a></li>
+          <li><a href="#products" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Corporate Gift Edition</a></li>
+          <li><a href="#products" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Personalized Bottle</a></li>
+        </ul>
+      </div>
+
+      <!-- Policies -->
+      <div>
+        <h4 class="font-heading font-bold text-white mb-5 text-sm uppercase tracking-wide">Policies</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Terms &amp; Conditions</a></li>
+          <li><a href="#" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Refund Policy</a></li>
+          <li><a href="#" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Shipping Policy</a></li>
+          <li><a href="#faq" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">FAQ</a></li>
+          <li><a href="#contact" class="text-white/60 hover:text-primary-light font-body text-sm transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer bottom -->
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/40 font-body text-sm text-center md:text-left">
+        © 2025 BambicBloom Innovations Pvt. Ltd. · Made with 💚 in India · All rights reserved.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="text-white/40 hover:text-primary-light font-body text-xs transition-colors">Privacy</a>
+        <span class="text-white/20">·</span>
+        <a href="#" class="text-white/40 hover:text-primary-light font-body text-xs transition-colors">Terms</a>
+        <span class="text-white/20">·</span>
+        <a href="#" class="text-white/40 hover:text-primary-light font-body text-xs transition-colors">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════
+     BACK TO TOP
+════════════════════════════════════════════ -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"
+  class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full shadow-2xl items-center justify-center text-xl hover:bg-primary/80 hover:scale-110 transition-all z-40 hidden">
+  ↑
+</button>
+
+<!-- ════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script>
+  // ── Navbar scroll behavior ──
+  const navbar = document.getElementById('navbar');
+  const logoText = document.getElementById('logo-text');
+  const logoSub = document.getElementById('logo-sub');
+  const desktopLinks = document.querySelectorAll('#desktop-nav .nav-link');
+  const backToTop = document.getElementById('back-to-top');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 50;
+    navbar.classList.toggle('scrolled', scrolled);
+
+    // Change nav link colors on scroll
+    desktopLinks.forEach(link => {
+      link.style.color = scrolled ? '#1E1E1E' : '#ffffff';
+    });
+    if (logoText) logoText.style.color = scrolled ? '#1E1E1E' : '#ffffff';
+    if (logoSub) logoSub.style.color = scrolled ? '#2E7D32' : '#81C784';
+
+    // Back to top
+    if (scrolled) {
+      backToTop.classList.remove('hidden');
+      backToTop.classList.add('flex');
+    } else {
+      backToTop.classList.add('hidden');
+      backToTop.classList.remove('flex');
+    }
+  });
+
+  // ── Mobile Menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeMenu = document.getElementById('close-menu');
+
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // ── FAQ Toggle ──
+  function toggleFAQ(btn) {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-answer').classList.remove('open');
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // ── Intersection Observer for animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up, .fade-in').forEach(el => observer.observe(el));
+
+  // ── Contact Form ──
+  function handleContact(e) {
+    e.preventDefault();
+    const success = document.getElementById('contact-success');
+    success.classList.remove('hidden');
+    e.target.reset();
+    setTimeout(() => success.classList.add('hidden'), 5000);
+  }
+
+  // ── Newsletter ──
+  function subscribeNewsletter() {
+    const email = document.getElementById('newsletter-email').value;
+    if (email) {
+      alert('🌱 Thank you for subscribing! Welcome to the BambicBloom green family!');
+      document.getElementById('newsletter-email').value = '';
+    }
+  }
+  function subscribeNewsletter2() {
+    const email = document.getElementById('footer-email').value;
+    if (email) {
+      alert('🌱 Thank you for subscribing! Welcome to the BambicBloom green family!');
+      document.getElementById('footer-email').value = '';
+    }
+  }
+
+  // ── Animated Counters ──
+  function animateCounter(el, target, duration = 2000) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        el.textContent = target.toLocaleString() + '+';
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(start).toLocaleString() + '+';
+      }
+    }, 16);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        animateCounter(el, target);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+  // ── GSAP ScrollTrigger Animations (if loaded) ──
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance
+    gsap.from('#hero-headline', { opacity: 0, y: 60, duration: 1, ease: 'power3.out', delay: 0.3 });
+    gsap.from('#cta-shop, #cta-story', { opacity: 0, y: 30, duration: 0.8, stagger: 0.2, ease: 'power2.out', delay: 0.8 });
+
+    // Feature cards stagger
+    gsap.from('.feature-card', {
+      scrollTrigger: { trigger: '#features', start: 'top 80%' },
+      opacity: 0, y: 50, stagger: 0.08, duration: 0.6, ease: 'power2.out'
+    });
+
+    // Product cards
+    gsap.from('.product-card', {
+      scrollTrigger: { trigger: '#products', start: 'top 80%' },
+      opacity: 0, y: 60, stagger: 0.1, duration: 0.7, ease: 'power2.out'
+    });
+
+    // Testimonials
+    gsap.from('.testimonial-card', {
+      scrollTrigger: { trigger: '#testimonials', start: 'top 80%' },
+      opacity: 0, y: 40, stagger: 0.1, duration: 0.6, ease: 'power2.out'
+    });
+
+    // Section titles
+    gsap.utils.toArray('h2').forEach(h2 => {
+      gsap.from(h2, {
+        scrollTrigger: { trigger: h2, start: 'top 90%' },
+        opacity: 0, y: 30, duration: 0.7, ease: 'power2.out'
+      });
+    });
+  }
+
+  // ── Smooth anchor links ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+<!-- Schema Markup for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "BambicBloom",
+  "description": "Premium biodegradable bamboo bottles — eco-friendly, sustainable drinkware made in India.",
+  "url": "https://bambicbloom.com",
+  "logo": "https://bambicbloom.com/images/logo.png",
+  "foundingDate": "2024",
+  "foundingLocation": "Ahmedabad, Gujarat, India",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-98765-43210",
+    "contactType": "customer service",
+    "areaServed": "IN",
+    "availableLanguage": ["English", "Hindi", "Gujarati"]
+  },
+  "sameAs": [
+    "https://instagram.com/bambicbloom",
+    "https://facebook.com/bambicbloom",
+    "https://linkedin.com/company/bambicbloom"
+  ]
+}
+</script>
+</body>
+</html>
